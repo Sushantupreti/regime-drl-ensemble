@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite as below."
+type: software
+title: "Regime-Conditional Deep Reinforcement Learning Ensembles with Distributional Risk Objectives for Equity Portfolio Management"
+authors:
+  - family-names: "Upreti"
+    given-names: "Sushant"
+    affiliation: "University of South Florida"
+    email: "sushantupreti@usf.edu"
+version: "0.1.0"
+date-released: "2026-04-23"
+repository-code: "https://github.com/sushantupreti/regime-drl-ensemble"
+keywords:
+  - deep reinforcement learning
+  - portfolio management
+  - regime switching
+  - hidden Markov model
+  - conditional value-at-risk
+  - ensemble methods
+  - quantitative finance
+  - systematic trading
+license: MIT
+preferred-citation:
+  type: article
+  title: "Regime-Conditional Deep Reinforcement Learning Ensembles with Distributional Risk Objectives for Equity Portfolio Management"
+  authors:
+    - family-names: "Upreti"
+      given-names: "Sushant"
+  journal: "Working Paper"
+  year: 2026

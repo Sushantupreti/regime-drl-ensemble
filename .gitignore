@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.DS_Store
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+# Experiment outputs (keep lightweight ones, drop large caches)
+results/cache/
+results/tb/
+results/checkpoints/
+*.parquet
+*.joblib
+*.zip
+
+# Editor
+.idea/
+.vscode/

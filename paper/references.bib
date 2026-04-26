@@ -1,0 +1,652 @@
+% ============================================================
+% references.bib
+% Bibliography for "Regime-Conditional Deep Reinforcement
+% Learning Ensembles with Distributional Risk Objectives for
+% Equity Portfolio Management"
+% ============================================================
+
+% ---------- 1. Foundational DRL in Finance ----------
+
+@inproceedings{yang2020deep,
+  author    = {Hongyang Yang and Xiao-Yang Liu and Shan Zhong and Anwar Walid},
+  title     = {Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy},
+  booktitle = {Proceedings of the First ACM International Conference on AI in Finance (ICAIF '20)},
+  year      = {2020},
+  pages     = {1--8},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3383455.3422540}
+}
+
+@article{deng2016deep,
+  author  = {Yue Deng and Feng Bao and Youyong Kong and Zhiquan Ren and Qionghai Dai},
+  title   = {Deep Direct Reinforcement Learning for Financial Signal Representation and Trading},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year    = {2017},
+  volume  = {28},
+  number  = {3},
+  pages   = {653--664},
+  doi     = {10.1109/TNNLS.2016.2522401}
+}
+
+@article{jiang2017deep,
+  author  = {Zhengyao Jiang and Dixing Xu and Jinjun Liang},
+  title   = {A Deep Reinforcement Learning Framework for the Financial Portfolio Management Problem},
+  journal = {arXiv preprint arXiv:1706.10059},
+  year    = {2017},
+  url     = {https://arxiv.org/abs/1706.10059}
+}
+
+@article{buehler2019deep,
+  author  = {Hans Buehler and Lukas Gonon and Josef Teichmann and Ben Wood},
+  title   = {Deep Hedging},
+  journal = {Quantitative Finance},
+  year    = {2019},
+  volume  = {19},
+  number  = {8},
+  pages   = {1271--1291},
+  doi     = {10.1080/14697688.2019.1571683}
+}
+
+@article{kolm2020modern,
+  author  = {Petter N. Kolm and Gordon Ritter},
+  title   = {Modern Perspectives on Reinforcement Learning in Finance},
+  journal = {The Journal of Machine Learning in Finance},
+  year    = {2020},
+  volume  = {1},
+  number  = {1},
+  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3449401}
+}
+
+@article{kolm2019dynamic,
+  author  = {Petter N. Kolm and Gordon Ritter},
+  title   = {Dynamic Replication and Hedging: A Reinforcement Learning Approach},
+  journal = {The Journal of Financial Data Science},
+  year    = {2019},
+  volume  = {1},
+  number  = {1},
+  pages   = {159--171},
+  doi     = {10.3905/jfds.2019.1.1.159}
+}
+
+@article{moody2001learning,
+  author  = {John Moody and Matthew Saffell},
+  title   = {Learning to Trade via Direct Reinforcement},
+  journal = {IEEE Transactions on Neural Networks},
+  year    = {2001},
+  volume  = {12},
+  number  = {4},
+  pages   = {875--889},
+  doi     = {10.1109/72.935097}
+}
+
+% ---------- 2. DRL Algorithms ----------
+
+@article{mnih2015human,
+  author  = {Volodymyr Mnih and Koray Kavukcuoglu and David Silver and Andrei A. Rusu and Joel Veness and Marc G. Bellemare and Alex Graves and Martin Riedmiller and Andreas K. Fidjeland and Georg Ostrovski and Stig Petersen and Charles Beattie and Amir Sadik and Ioannis Antonoglou and Helen King and Dharshan Kumaran and Daan Wierstra and Shane Legg and Demis Hassabis},
+  title   = {Human-Level Control through Deep Reinforcement Learning},
+  journal = {Nature},
+  year    = {2015},
+  volume  = {518},
+  number  = {7540},
+  pages   = {529--533},
+  doi     = {10.1038/nature14236}
+}
+
+@article{schulman2017proximal,
+  author  = {John Schulman and Filip Wolski and Prafulla Dhariwal and Alec Radford and Oleg Klimov},
+  title   = {Proximal Policy Optimization Algorithms},
+  journal = {arXiv preprint arXiv:1707.06347},
+  year    = {2017},
+  url     = {https://arxiv.org/abs/1707.06347}
+}
+
+@inproceedings{lillicrap2016continuous,
+  author    = {Timothy P. Lillicrap and Jonathan J. Hunt and Alexander Pritzel and Nicolas Heess and Tom Erez and Yuval Tassa and David Silver and Daan Wierstra},
+  title     = {Continuous Control with Deep Reinforcement Learning},
+  booktitle = {Proceedings of the 4th International Conference on Learning Representations (ICLR)},
+  year      = {2016},
+  url       = {https://arxiv.org/abs/1509.02971}
+}
+
+@inproceedings{fujimoto2018addressing,
+  author    = {Scott Fujimoto and Herke van Hoof and David Meger},
+  title     = {Addressing Function Approximation Error in Actor-Critic Methods},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  volume    = {80},
+  pages     = {1587--1596},
+  publisher = {PMLR}
+}
+
+@inproceedings{haarnoja2018soft,
+  author    = {Tuomas Haarnoja and Aurick Zhou and Pieter Abbeel and Sergey Levine},
+  title     = {Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  volume    = {80},
+  pages     = {1861--1870},
+  publisher = {PMLR}
+}
+
+@inproceedings{mnih2016asynchronous,
+  author    = {Volodymyr Mnih and Adri{\`a} Puigdom{\`e}nech Badia and Mehdi Mirza and Alex Graves and Timothy Lillicrap and Tim Harley and David Silver and Koray Kavukcuoglu},
+  title     = {Asynchronous Methods for Deep Reinforcement Learning},
+  booktitle = {Proceedings of the 33rd International Conference on Machine Learning (ICML)},
+  year      = {2016},
+  volume    = {48},
+  pages     = {1928--1937},
+  publisher = {PMLR}
+}
+
+@inproceedings{bellemare2017distributional,
+  author    = {Marc G. Bellemare and Will Dabney and R{\'e}mi Munos},
+  title     = {A Distributional Perspective on Reinforcement Learning},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  year      = {2017},
+  volume    = {70},
+  pages     = {449--458},
+  publisher = {PMLR}
+}
+
+@inproceedings{dabney2018distributional,
+  author    = {Will Dabney and Mark Rowland and Marc G. Bellemare and R{\'e}mi Munos},
+  title     = {Distributional Reinforcement Learning with Quantile Regression},
+  booktitle = {Proceedings of the 32nd AAAI Conference on Artificial Intelligence},
+  year      = {2018},
+  pages     = {2892--2901},
+  publisher = {AAAI Press},
+  doi       = {10.1609/aaai.v32i1.11791}
+}
+
+@inproceedings{dabney2018implicit,
+  author    = {Will Dabney and Georg Ostrovski and David Silver and R{\'e}mi Munos},
+  title     = {Implicit Quantile Networks for Distributional Reinforcement Learning},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  volume    = {80},
+  pages     = {1096--1105},
+  publisher = {PMLR}
+}
+
+@inproceedings{schulman2015trust,
+  author    = {John Schulman and Sergey Levine and Pieter Abbeel and Michael Jordan and Philipp Moritz},
+  title     = {Trust Region Policy Optimization},
+  booktitle = {Proceedings of the 32nd International Conference on Machine Learning (ICML)},
+  year      = {2015},
+  volume    = {37},
+  pages     = {1889--1897},
+  publisher = {PMLR}
+}
+
+% ---------- 3. Regime Detection / HMM in Finance ----------
+
+@article{hamilton1989new,
+  author  = {James D. Hamilton},
+  title   = {A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle},
+  journal = {Econometrica},
+  year    = {1989},
+  volume  = {57},
+  number  = {2},
+  pages   = {357--384},
+  doi     = {10.2307/1912559}
+}
+
+@article{ang2002regime,
+  author  = {Andrew Ang and Geert Bekaert},
+  title   = {International Asset Allocation with Regime Shifts},
+  journal = {The Review of Financial Studies},
+  year    = {2002},
+  volume  = {15},
+  number  = {4},
+  pages   = {1137--1187},
+  doi     = {10.1093/rfs/15.4.1137}
+}
+
+@article{kritzman2012regime,
+  author  = {Mark Kritzman and Sebastien Page and David Turkington},
+  title   = {Regime Shifts: Implications for Dynamic Strategies},
+  journal = {Financial Analysts Journal},
+  year    = {2012},
+  volume  = {68},
+  number  = {3},
+  pages   = {22--39},
+  doi     = {10.2469/faj.v68.n3.3}
+}
+
+@article{kritzman2010skulls,
+  author  = {Mark Kritzman and Yuanzhen Li},
+  title   = {Skulls, Financial Turbulence, and Risk Management},
+  journal = {Financial Analysts Journal},
+  year    = {2010},
+  volume  = {66},
+  number  = {5},
+  pages   = {30--41},
+  doi     = {10.2469/faj.v66.n5.3}
+}
+
+@article{bae2014dynamic,
+  author  = {Geum Il Bae and Woo Chang Kim and John M. Mulvey},
+  title   = {Dynamic Asset Allocation for Varied Financial Markets under Regime Switching Framework},
+  journal = {European Journal of Operational Research},
+  year    = {2014},
+  volume  = {234},
+  number  = {2},
+  pages   = {450--458},
+  doi     = {10.1016/j.ejor.2013.03.032}
+}
+
+@article{rabiner1989tutorial,
+  author  = {Lawrence R. Rabiner},
+  title   = {A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition},
+  journal = {Proceedings of the IEEE},
+  year    = {1989},
+  volume  = {77},
+  number  = {2},
+  pages   = {257--286},
+  doi     = {10.1109/5.18626}
+}
+
+% ---------- 4. Portfolio Optimization Foundations ----------
+
+@article{markowitz1952portfolio,
+  author  = {Harry Markowitz},
+  title   = {Portfolio Selection},
+  journal = {The Journal of Finance},
+  year    = {1952},
+  volume  = {7},
+  number  = {1},
+  pages   = {77--91},
+  doi     = {10.1111/j.1540-6261.1952.tb01525.x}
+}
+
+@article{merton1969lifetime,
+  author  = {Robert C. Merton},
+  title   = {Lifetime Portfolio Selection under Uncertainty: The Continuous-Time Case},
+  journal = {The Review of Economics and Statistics},
+  year    = {1969},
+  volume  = {51},
+  number  = {3},
+  pages   = {247--257},
+  doi     = {10.2307/1926560}
+}
+
+@article{black1992global,
+  author  = {Fischer Black and Robert Litterman},
+  title   = {Global Portfolio Optimization},
+  journal = {Financial Analysts Journal},
+  year    = {1992},
+  volume  = {48},
+  number  = {5},
+  pages   = {28--43},
+  doi     = {10.2469/faj.v48.n5.28}
+}
+
+@article{michaud1989markowitz,
+  author  = {Richard O. Michaud},
+  title   = {The Markowitz Optimization Enigma: Is `Optimized' Optimal?},
+  journal = {Financial Analysts Journal},
+  year    = {1989},
+  volume  = {45},
+  number  = {1},
+  pages   = {31--42},
+  doi     = {10.2469/faj.v45.n1.31}
+}
+
+@article{demiguel2009optimal,
+  author  = {Victor DeMiguel and Lorenzo Garlappi and Raman Uppal},
+  title   = {Optimal versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?},
+  journal = {The Review of Financial Studies},
+  year    = {2009},
+  volume  = {22},
+  number  = {5},
+  pages   = {1915--1953},
+  doi     = {10.1093/rfs/hhm075}
+}
+
+% ---------- 5. Risk Measures / CVaR ----------
+
+@article{rockafellar2000optimization,
+  author  = {R. Tyrrell Rockafellar and Stanislav Uryasev},
+  title   = {Optimization of Conditional Value-at-Risk},
+  journal = {Journal of Risk},
+  year    = {2000},
+  volume  = {2},
+  number  = {3},
+  pages   = {21--41},
+  doi     = {10.21314/JOR.2000.038}
+}
+
+@article{rockafellar2002conditional,
+  author  = {R. Tyrrell Rockafellar and Stanislav Uryasev},
+  title   = {Conditional Value-at-Risk for General Loss Distributions},
+  journal = {Journal of Banking \& Finance},
+  year    = {2002},
+  volume  = {26},
+  number  = {7},
+  pages   = {1443--1471},
+  doi     = {10.1016/S0378-4266(02)00271-6}
+}
+
+@article{artzner1999coherent,
+  author  = {Philippe Artzner and Freddy Delbaen and Jean-Marc Eber and David Heath},
+  title   = {Coherent Measures of Risk},
+  journal = {Mathematical Finance},
+  year    = {1999},
+  volume  = {9},
+  number  = {3},
+  pages   = {203--228},
+  doi     = {10.1111/1467-9965.00068}
+}
+
+@article{basak2001value,
+  author  = {Suleyman Basak and Alexander Shapiro},
+  title   = {Value-at-Risk-Based Risk Management: Optimal Policies and Asset Prices},
+  journal = {The Review of Financial Studies},
+  year    = {2001},
+  volume  = {14},
+  number  = {2},
+  pages   = {371--405},
+  doi     = {10.1093/rfs/14.2.371}
+}
+
+@article{acerbi2002coherence,
+  author  = {Carlo Acerbi and Dirk Tasche},
+  title   = {On the Coherence of Expected Shortfall},
+  journal = {Journal of Banking \& Finance},
+  year    = {2002},
+  volume  = {26},
+  number  = {7},
+  pages   = {1487--1503},
+  doi     = {10.1016/S0378-4266(02)00283-2}
+}
+
+% ---------- 6. Statistical Testing of Strategies ----------
+
+@article{diebold1995comparing,
+  author  = {Francis X. Diebold and Roberto S. Mariano},
+  title   = {Comparing Predictive Accuracy},
+  journal = {Journal of Business \& Economic Statistics},
+  year    = {1995},
+  volume  = {13},
+  number  = {3},
+  pages   = {253--263},
+  doi     = {10.1080/07350015.1995.10524599}
+}
+
+@article{white2000reality,
+  author  = {Halbert White},
+  title   = {A Reality Check for Data Snooping},
+  journal = {Econometrica},
+  year    = {2000},
+  volume  = {68},
+  number  = {5},
+  pages   = {1097--1126},
+  doi     = {10.1111/1468-0262.00152}
+}
+
+@article{hansen2005test,
+  author  = {Peter R. Hansen},
+  title   = {A Test for Superior Predictive Ability},
+  journal = {Journal of Business \& Economic Statistics},
+  year    = {2005},
+  volume  = {23},
+  number  = {4},
+  pages   = {365--380},
+  doi     = {10.1198/073500105000000063}
+}
+
+@article{romano2005stepwise,
+  author  = {Joseph P. Romano and Michael Wolf},
+  title   = {Stepwise Multiple Testing as Formalized Data Snooping},
+  journal = {Econometrica},
+  year    = {2005},
+  volume  = {73},
+  number  = {4},
+  pages   = {1237--1282},
+  doi     = {10.1111/j.1468-0262.2005.00615.x}
+}
+
+@article{bailey2014deflated,
+  author  = {David H. Bailey and Marcos L{\'o}pez de Prado},
+  title   = {The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality},
+  journal = {The Journal of Portfolio Management},
+  year    = {2014},
+  volume  = {40},
+  number  = {5},
+  pages   = {94--107},
+  doi     = {10.3905/jpm.2014.40.5.094}
+}
+
+@article{harvey2016cross,
+  author  = {Campbell R. Harvey and Yan Liu and Heqing Zhu},
+  title   = {{\ldots and the Cross-Section of Expected Returns}},
+  journal = {The Review of Financial Studies},
+  year    = {2016},
+  volume  = {29},
+  number  = {1},
+  pages   = {5--68},
+  note    = {The published title literally begins with an ellipsis.},
+  doi     = {10.1093/rfs/hhv059}
+}
+
+@article{politis1994stationary,
+  author  = {Dimitris N. Politis and Joseph P. Romano},
+  title   = {The Stationary Bootstrap},
+  journal = {Journal of the American Statistical Association},
+  year    = {1994},
+  volume  = {89},
+  number  = {428},
+  pages   = {1303--1313},
+  doi     = {10.1080/01621459.1994.10476870}
+}
+
+% ---------- 7. Deep Learning for Financial Time Series ----------
+
+@article{sezer2020financial,
+  author  = {Omer Berat Sezer and Mehmet Ugur Gudelek and Ahmet Murat Ozbayoglu},
+  title   = {Financial Time Series Forecasting with Deep Learning: A Systematic Literature Review: 2005--2019},
+  journal = {Applied Soft Computing},
+  year    = {2020},
+  volume  = {90},
+  pages   = {106181},
+  doi     = {10.1016/j.asoc.2020.106181}
+}
+
+@article{fischer2018deep,
+  author  = {Thomas Fischer and Christopher Krauss},
+  title   = {Deep Learning with Long Short-Term Memory Networks for Financial Market Predictions},
+  journal = {European Journal of Operational Research},
+  year    = {2018},
+  volume  = {270},
+  number  = {2},
+  pages   = {654--669},
+  doi     = {10.1016/j.ejor.2017.11.054}
+}
+
+@article{heaton2017deep,
+  author  = {J. B. Heaton and N. G. Polson and J. H. Witte},
+  title   = {Deep Learning for Finance: Deep Portfolios},
+  journal = {Applied Stochastic Models in Business and Industry},
+  year    = {2017},
+  volume  = {33},
+  number  = {1},
+  pages   = {3--12},
+  doi     = {10.1002/asmb.2209}
+}
+
+@article{gu2020empirical,
+  author  = {Shihao Gu and Bryan Kelly and Dacheng Xiu},
+  title   = {Empirical Asset Pricing via Machine Learning},
+  journal = {The Review of Financial Studies},
+  year    = {2020},
+  volume  = {33},
+  number  = {5},
+  pages   = {2223--2273},
+  doi     = {10.1093/rfs/hhaa009}
+}
+
+@article{hochreiter1997long,
+  author  = {Sepp Hochreiter and J{\"u}rgen Schmidhuber},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation},
+  year    = {1997},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780},
+  doi     = {10.1162/neco.1997.9.8.1735}
+}
+
+% ---------- 8. Alternative Data / NLP ----------
+
+@article{ke2019predicting,
+  author  = {Zheng Tracy Ke and Bryan T. Kelly and Dacheng Xiu},
+  title   = {Predicting Returns with Text Data},
+  journal = {NBER Working Paper No.~26186},
+  year    = {2019},
+  doi     = {10.3386/w26186}
+}
+
+@article{araci2019finbert,
+  author  = {Dogu Araci},
+  title   = {FinBERT: Financial Sentiment Analysis with Pre-trained Language Models},
+  journal = {arXiv preprint arXiv:1908.10063},
+  year    = {2019},
+  url     = {https://arxiv.org/abs/1908.10063}
+}
+
+@article{tetlock2007giving,
+  author  = {Paul C. Tetlock},
+  title   = {Giving Content to Investor Sentiment: The Role of Media in the Stock Market},
+  journal = {The Journal of Finance},
+  year    = {2007},
+  volume  = {62},
+  number  = {3},
+  pages   = {1139--1168},
+  doi     = {10.1111/j.1540-6261.2007.01232.x}
+}
+
+@article{loughran2011liability,
+  author  = {Tim Loughran and Bill McDonald},
+  title   = {When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks},
+  journal = {The Journal of Finance},
+  year    = {2011},
+  volume  = {66},
+  number  = {1},
+  pages   = {35--65},
+  doi     = {10.1111/j.1540-6261.2010.01625.x}
+}
+
+% ---------- 9. Mathematical Foundations ----------
+
+@book{sutton2018reinforcement,
+  author    = {Richard S. Sutton and Andrew G. Barto},
+  title     = {Reinforcement Learning: An Introduction},
+  edition   = {2nd},
+  year      = {2018},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  isbn      = {9780262039246}
+}
+
+@book{bellman1957dynamic,
+  author    = {Richard Bellman},
+  title     = {Dynamic Programming},
+  year      = {1957},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ}
+}
+
+@book{fleming2006controlled,
+  author    = {Wendell H. Fleming and Halil Mete Soner},
+  title     = {Controlled Markov Processes and Viscosity Solutions},
+  edition   = {2nd},
+  year      = {2006},
+  publisher = {Springer},
+  address   = {New York},
+  series    = {Stochastic Modelling and Applied Probability},
+  volume    = {25},
+  doi       = {10.1007/0-387-31071-1}
+}
+
+@book{puterman1994markov,
+  author    = {Martin L. Puterman},
+  title     = {Markov Decision Processes: Discrete Stochastic Dynamic Programming},
+  year      = {1994},
+  publisher = {John Wiley \& Sons},
+  address   = {New York},
+  series    = {Wiley Series in Probability and Statistics},
+  doi       = {10.1002/9780470316887}
+}
+
+% ---------- 10. Market Microstructure ----------
+
+@article{almgren2001optimal,
+  author  = {Robert Almgren and Neil Chriss},
+  title   = {Optimal Execution of Portfolio Transactions},
+  journal = {Journal of Risk},
+  year    = {2001},
+  volume  = {3},
+  number  = {2},
+  pages   = {5--40},
+  doi     = {10.21314/JOR.2001.041}
+}
+
+@article{avellaneda2008high,
+  author  = {Marco Avellaneda and Sasha Stoikov},
+  title   = {High-Frequency Trading in a Limit Order Book},
+  journal = {Quantitative Finance},
+  year    = {2008},
+  volume  = {8},
+  number  = {3},
+  pages   = {217--224},
+  doi     = {10.1080/14697680701381228}
+}
+
+@article{kyle1985continuous,
+  author  = {Albert S. Kyle},
+  title   = {Continuous Auctions and Insider Trading},
+  journal = {Econometrica},
+  year    = {1985},
+  volume  = {53},
+  number  = {6},
+  pages   = {1315--1335},
+  doi     = {10.2307/1913210}
+}
+
+% ---------- 11. Ensembles, Generalization, and Supporting ML ----------
+
+@article{breiman1996bagging,
+  author  = {Leo Breiman},
+  title   = {Bagging Predictors},
+  journal = {Machine Learning},
+  year    = {1996},
+  volume  = {24},
+  number  = {2},
+  pages   = {123--140},
+  doi     = {10.1007/BF00058655}
+}
+
+@incollection{dietterich2000ensemble,
+  author    = {Thomas G. Dietterich},
+  title     = {Ensemble Methods in Machine Learning},
+  booktitle = {Multiple Classifier Systems},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {1857},
+  year      = {2000},
+  pages     = {1--15},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  doi       = {10.1007/3-540-45014-9_1}
+}
+
+@article{sharpe1966mutual,
+  author  = {William F. Sharpe},
+  title   = {Mutual Fund Performance},
+  journal = {The Journal of Business},
+  year    = {1966},
+  volume  = {39},
+  number  = {1},
+  pages   = {119--138},
+  doi     = {10.1086/294846}
+}

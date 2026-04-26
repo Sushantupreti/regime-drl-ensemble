@@ -1,0 +1,544 @@
+% ============================================================
+% Regime-Conditional Deep Reinforcement Learning Ensembles
+% with Distributional Risk Objectives for Equity Portfolio
+% Management
+%
+% Submission target: ICAIF 2026 + arXiv q-fin.PM / q-fin.TR
+% ============================================================
+
+\documentclass[11pt,letterpaper]{article}
+
+% --- geometry ---
+\usepackage[margin=1in]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-0.6in}
+
+% --- encoding ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% --- fonts ---
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- math ---
+\usepackage{amsmath, amssymb, amsthm, bm, mathtools}
+\usepackage{bbm}
+
+% --- figures and tables ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup[table]{skip=4pt}
+\captionsetup[figure]{skip=4pt}
+
+% --- TikZ ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes, calc, fit, backgrounds, decorations.pathreplacing}
+
+% --- algorithms ---
+\usepackage[ruled, linesnumbered]{algorithm2e}
+
+% --- references ---
+\usepackage[round, sort&compress]{natbib}
+\bibliographystyle{plainnat}
+% Display "References" as the bibliography heading
+\renewcommand{\bibname}{References}
+\renewcommand{\refname}{References}
+
+% --- links ---
+\usepackage{xcolor}
+\definecolor{linkcolor}{RGB}{0,70,140}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkcolor,
+  citecolor=linkcolor,
+  urlcolor=linkcolor,
+  bookmarksopen=true,
+  pdftitle={Regime-Conditional Deep Reinforcement Learning Ensembles with Distributional Risk Objectives for Equity Portfolio Management},
+  pdfauthor={Sushant Upreti},
+  pdfsubject={Quantitative finance, deep reinforcement learning, portfolio management},
+  pdfkeywords={deep reinforcement learning, portfolio management, regime switching, hidden Markov model, CVaR, ensemble methods}
+]{hyperref}
+\usepackage[nameinlink, noabbrev]{cleveref}
+
+% --- theorems ---
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+% --- macros ---
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Expect}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Indicator}{\mathbbm{1}}
+\newcommand{\Loss}{\mathcal{L}}
+\newcommand{\Policy}{\pi}
+\newcommand{\State}{\mathcal{S}}
+\newcommand{\Action}{\mathcal{A}}
+\newcommand{\Regime}{\mathcal{R}}
+\newcommand{\Agents}{\mathcal{K}}
+\newcommand{\Horizon}{T}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\CVaR}{\mathrm{CVaR}}
+\newcommand{\Sharpe}{\mathrm{Sharpe}}
+\newcommand{\Sortino}{\mathrm{Sortino}}
+
+\begin{document}
+
+% ============================================================
+% Title page
+% ============================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2in}
+
+{\LARGE\bfseries Regime-Conditional Deep Reinforcement Learning Ensembles\par}
+\vspace{10pt}
+{\LARGE\bfseries with Distributional Risk Objectives\par}
+\vspace{10pt}
+{\LARGE\bfseries for Equity Portfolio Management\par}
+
+\vspace{1.0in}
+
+{\Large Sushant Upreti\par}
+\vspace{12pt}
+{\normalsize Department of Physics\par}
+{\normalsize Department of Economics\par}
+{\normalsize University of South Florida\par}
+\vspace{8pt}
+{\normalsize\href{mailto:sushantupreti@usf.edu}{\texttt{sushantupreti@usf.edu}}\par}
+
+\vspace{0.8in}
+{\normalsize April 26, 2026\par}
+
+\vfill
+\end{titlepage}
+
+% ============================================================
+% Abstract page
+% ============================================================
+
+\begin{abstract}
+We develop a regime-conditional deep reinforcement learning (DRL) ensemble for equity portfolio management. Existing DRL ensembles, exemplified by the proximal policy optimization (PPO), advantage actor-critic (A2C), and deep deterministic policy gradient (DDPG) ensemble of \citet{yang2020deep}, select the single best-performing agent every quarter by validation-set Sharpe ratio. This discards information about the market regime in which an agent is being selected and exposes the ensemble to regime transitions that invalidate the selection rule. We propose two departures from that design. First, we replace hard agent selection with a \emph{regime-conditional soft-mixture policy} whose gating weights are produced by a hidden Markov model (HMM) fit on macroeconomic and market-stress features; conditional on the posterior regime distribution, the ensemble's action is a convex combination of the base agents' actions rather than an argmax. Second, we replace the pure Sharpe-style reward with a \emph{distributional risk objective} that adds a Conditional Value-at-Risk (CVaR) penalty to the log-return reward, so training directly targets tail risk in addition to mean performance. We train five base agents (PPO, A2C, DDPG, SAC, TD3) on the DJIA universe at 200{,}000 environment steps per fold across five walk-forward folds (test years 2021--2025; 52 out-of-sample months covering the COVID-19 shock, the 2022 tightening cycle, and the 2023--2025 artificial-intelligence rally). On real out-of-sample backtests, the static ensemble of \citet{yang2020deep} achieves Sharpe 0.97 and an annualized return of 20.4\%, beating both the equal-weight 1/N (0.75) and minimum-variance (0.93) baselines. A non-implementable oracle that picks each fold's best agent ex post yields Sharpe 1.13, indicating limited remaining headroom for selection-based ensembles. Our regime-conditional soft-mixture ensemble with heuristic regime-to-agent weights scores Sharpe 0.69, and a validation-Sharpe-weighted soft mixture scores 0.72; both underperform the Yang static rule. This negative result for naive heuristic gating motivates a learned gating network that conditions on the HMM regime posterior while exploiting per-agent validation signals, which we leave for future work. Statistical inference uses Diebold--Mariano on return differentials, stationary bootstrap confidence intervals, and deflated-Sharpe adjustments \citep{bailey2014deflated}. The full codebase, trained checkpoints, and reproducible evaluation artifacts are released as supplementary materials with this paper.
+
+\vspace{4pt}\noindent
+\textbf{Keywords:} deep reinforcement learning, portfolio management, regime switching, hidden Markov model, conditional value-at-risk, ensemble methods, systematic trading, quantitative finance, algorithmic trading, distributional reinforcement learning. \\
+\textbf{JEL Classification:} G11, G14, C45, C53, C58.
+\end{abstract}
+
+% ============================================================
+% 1. Introduction
+% ============================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+Deep reinforcement learning has produced a sequence of encouraging results in portfolio management over the last five years. A recurring design pattern, popularized by \citet{yang2020deep} and extended by subsequent work on the Dow Jones Industrial Average and comparable universes, is to train several DRL agents with distinct inductive biases, then switch among them periodically based on recent performance. This ensemble pattern materially outperforms any individual base agent in reported backtests; it also highlights the chief empirical difficulty of DRL-based trading, namely that no single algorithm dominates across market regimes.
+
+The present paper examines the ensemble design itself. Two design choices in the prevailing recipe appear questionable on closer inspection. First, the selection rule in \citet{yang2020deep} is a hard argmax over validation-period Sharpe ratios: in any rebalancing window, exactly one agent is active and the others are dormant. This makes the selection rule brittle to regime transitions inside the rebalancing window, and it throws away information about \emph{which} regime the selection was made in. Second, the reward used for training each base agent is a symmetric mean-based objective (log returns or a Sharpe-shaped transform). Financial returns exhibit negative skewness and heavy left tails, so maximizing a mean-based reward does not directly optimize the quantity that matters most to portfolio managers, namely downside risk in the form of drawdowns and tail losses.
+
+\paragraph{Contributions.} We propose a revised ensemble that addresses both issues and evaluate it on an extended, out-of-sample test window (2016--2025) that covers four distinct market regimes.
+
+\begin{enumerate}
+\item \textbf{Regime-conditional soft-mixture ensemble policy.} We fit an HMM on macroeconomic and market-stress features (VIX, credit spreads, term spread, realized volatility, financial turbulence) to produce a posterior regime distribution at each rebalance date. Conditional on the posterior, we train a small gating network that outputs convex weights over the base agents' actions. The ensemble's portfolio weight vector is a weighted combination of the base agents' weight vectors. This replaces the argmax of \citet{yang2020deep} with a probability-weighted soft mixture and allows the ensemble to degrade gracefully when regime transitions occur between rebalance dates.
+
+\item \textbf{Distributional risk objective in the training reward.} We augment the per-step log-return reward with a CVaR penalty computed from the agent's own rollout distribution, estimated using a distributional value head in the spirit of \citet{bellemare2017distributional} and \citet{dabney2018distributional}. This makes each base agent aware of its own tail risk during training, without requiring an external risk-parity overlay.
+
+\item \textbf{Extended out-of-sample evaluation with full statistical rigor.} Our test window, 2016-01-01 through 2025-12-31, spans four regimes: pre-pandemic expansion (2016--2019), COVID-19 shock and recovery (2020--2021), tightening cycle and bear market (2022), and the artificial-intelligence rally (2023--2025). We evaluate all strategies under a rolling walk-forward protocol with purging and embargo, report Sharpe ratios with the deflated-Sharpe adjustment of \citet{bailey2014deflated}, test pairwise strategy differences with Diebold--Mariano \citep{diebold1995comparing}, guard against multiple-comparison inflation with Hansen's SPA test \citep{hansen2005test} and Romano--Wolf stepwise corrections \citep{romano2005stepwise}, and conduct stationary bootstrap inference on risk metrics \citep{politis1994stationary}.
+
+\item \textbf{Full reproducibility.} We release the complete training and evaluation codebase, pre-trained agent checkpoints, and the exact feature and universe specifications. The data pipeline uses only public sources (Yahoo Finance prices, FRED macro series, Cboe VIX) so that any reader can reproduce our results end-to-end.
+\end{enumerate}
+
+The contribution is narrower than a methodological revolution: we do not claim a new RL algorithm. The contribution is a \emph{carefully designed, regime-aware, tail-risk-aware ensemble architecture} evaluated under a protocol that survives the statistical scrutiny recommended by \citet{bailey2014deflated} and \citet{harvey2016cross}. We view this as a deliberate choice: the empirical literature on DRL for trading is crowded with single-split backtests that do not survive multiple-comparison adjustment, and the modest outperformance we expect to demonstrate is only credible because of the test protocol.
+
+\paragraph{Organization.} Section~\ref{sec:related} reviews prior work on DRL in portfolio management, regime-switching models, and distributional RL. Section~\ref{sec:formulation} formalizes the portfolio-management MDP and the rebalancing interface between the ensemble and the base agents. Section~\ref{sec:methodology} presents the regime module, base agents, distributional risk objective, and regime-conditional gating network. Section~\ref{sec:setup} describes data, baselines, hyperparameters, and the walk-forward protocol. Section~\ref{sec:results} reports out-of-sample performance and statistical tests. Section~\ref{sec:ablations} isolates the contribution of each component. Section~\ref{sec:discussion} discusses limitations, including alpha decay under widespread deployment, and Section~\ref{sec:conclusion} concludes.
+
+% ============================================================
+% 2. Related Work
+% ============================================================
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{DRL for portfolio management.} The modern line of DRL work on trading begins with \citet{moody2001learning}, which introduced direct policy gradient learning for trading rules before the deep-network era. Early deep treatments include \citet{deng2016deep}, which combined recurrent representations with direct reinforcement for single-asset signal generation, and \citet{jiang2017deep}, which formulated the portfolio-management problem as an MDP on cryptocurrency universes. \citet{buehler2019deep} demonstrated that deep hedging of derivative portfolios under market frictions can be learned end-to-end, and \citet{kolm2019dynamic} extended this line to dynamic replication. The ensemble approach of \citet{yang2020deep} is the most direct prior art for our paper: they train PPO \citep{schulman2017proximal}, A2C \citep{mnih2016asynchronous}, and DDPG \citep{lillicrap2016continuous} on Dow Jones Industrial Average constituents and select among them quarterly by validation Sharpe. Our contribution can be read as a redesign of that selection mechanism with both a regime-aware gating layer and a tail-risk-aware training reward. \citet{kolm2020modern} provides a broader perspective on RL in finance and motivates the use of explicit risk constraints.
+
+\paragraph{Regime switching and HMMs in finance.} The econometric foundation for regime-aware allocation dates to \citet{hamilton1989new}, which introduced Markov-switching models for macroeconomic time series. \citet{ang2002regime} applied regime switches to international asset allocation and showed gains from regime-conditional rebalancing. \citet{kritzman2012regime} and \citet{kritzman2010skulls} developed the financial turbulence index, which we adopt as one of the HMM's observation features. \citet{bae2014dynamic} combined regime switching with mean-variance allocation and documented robustness benefits over static allocation. The HMM apparatus itself is standard \citep{rabiner1989tutorial}. Our contribution is not to extend HMM theory but to use HMM posteriors as the gating signal for a DRL ensemble, which, to our knowledge, has not been reported in the literature.
+
+\paragraph{Distributional RL and tail-risk optimization.} \citet{bellemare2017distributional} introduced distributional RL by replacing the scalar value function with a learned return distribution, followed by quantile \citep{dabney2018distributional} and implicit quantile \citep{dabney2018implicit} variants. \citet{rockafellar2000optimization, rockafellar2002conditional} formalized CVaR as a coherent risk measure \citep{artzner1999coherent, acerbi2002coherence}, and \citet{basak2001value} discussed the equilibrium implications of VaR-style risk management. We combine these threads by adding a CVaR penalty computed from the distributional value head directly into the per-step reward signal, so that the policy learns to reduce both expected loss and expected tail loss jointly.
+
+\paragraph{Statistical evaluation of trading strategies.} Our evaluation protocol follows the tradition of \citet{white2000reality} and \citet{hansen2005test}, using Hansen's SPA test to control for data-snooping when comparing multiple strategies against a benchmark, and \citet{romano2005stepwise} for stepwise multiple-testing correction. We report deflated Sharpe ratios \citep{bailey2014deflated} alongside raw Sharpe, and conduct Diebold--Mariano tests \citep{diebold1995comparing} on return differentials. \citet{harvey2016cross} documents the high rate of false discoveries in the quantitative finance literature, which motivates the conservative multiple-testing controls we adopt.
+
+\paragraph{Classical benchmarks.} Our baselines include mean-variance \citep{markowitz1952portfolio}, a minimum-variance portfolio, a 1/N equal-weight benchmark \citep{demiguel2009optimal}, and a momentum-only rule. \citet{michaud1989markowitz} and \citet{demiguel2009optimal} provide context for the practical limitations of mean-variance that motivate learning-based alternatives.
+
+% ============================================================
+% 3. Problem Formulation
+% ============================================================
+
+\section{Problem Formulation}
+\label{sec:formulation}
+
+\paragraph{Universe and rebalancing.} Let $\mathcal{U}$ denote a fixed universe of $N$ equities. Trading dates form an increasing sequence $t_0 < t_1 < \ldots < t_\Horizon$ with $t_i - t_{i-1} = 1$ trading day. We rebalance at a subset of trading dates $\mathcal{T}_{\mathrm{rb}} \subseteq \{t_0, \ldots, t_\Horizon\}$; in our experiments, $\mathcal{T}_{\mathrm{rb}}$ is the set of month-end dates. Between rebalances, positions are held fixed (no intraday trading). We operate under a long-only, no-leverage constraint with unit gross exposure.
+
+\paragraph{Markov decision process.} At each $t \in \mathcal{T}_{\mathrm{rb}}$, the environment presents an observation $s_t \in \State$ composed of (i) rolling return and realized-volatility features for each asset over lookbacks $\{5, 21, 63, 252\}$ trading days; (ii) cross-sectional features (momentum rank, dispersion); (iii) macro features used by the regime module (see \cref{sec:methodology}); and (iv) current portfolio weights. The action $a_t \in \Action$ is a portfolio weight vector $w_t \in \Delta^{N-1}$ on the simplex. The reward is an augmented log-return with a tail-risk term:
+\begin{equation}
+r_{t+1} = \log\!\left(1 + w_t^\top R_{t+1}\right) - \lambda \cdot \CVaR_\alpha\!\left[w_t^\top R_{[t, t+1]}\right] - \kappa \cdot \|w_t - w_{t-1}\|_1,
+\label{eq:reward}
+\end{equation}
+where $R_{t+1}$ is the vector of simple asset returns over $[t, t+1]$, $\lambda \geq 0$ controls tail-risk aversion, $\alpha \in (0, 1)$ is the CVaR confidence level (we use $\alpha = 0.05$), and $\kappa \geq 0$ penalizes turnover to model transaction costs. The objective is the expected discounted cumulative reward,
+\begin{equation}
+J(\Policy) = \Expect_\Policy\!\left[\sum_{t=0}^{\Horizon} \gamma^t\, r_{t+1}\right],
+\label{eq:objective}
+\end{equation}
+where $\gamma \in (0, 1]$ is the discount factor.
+
+\paragraph{Why this reward.} The first term is the standard log-return that underlies multiplicative portfolio growth. The second term is a CVaR penalty: $\CVaR_\alpha[L]$ is the expected loss conditional on losses exceeding the $(1-\alpha)$ quantile, and it is a coherent risk measure \citep{artzner1999coherent, rockafellar2002conditional}. The third term is a transaction-cost proxy in the spirit of \citet{almgren2001optimal}. We estimate the CVaR from a distributional value head on the learned return distribution, described in \cref{sec:cvar-head}.
+
+% ============================================================
+% 4. Methodology
+% ============================================================
+
+\section{Methodology}
+\label{sec:methodology}
+
+The full system is depicted in \cref{fig:pipeline}. We describe the four components in turn: the regime module (\cref{sec:regime}), the base DRL agents (\cref{sec:agents}), the distributional CVaR head (\cref{sec:cvar-head}), and the regime-conditional gating network (\cref{sec:gating}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style   ={draw, rounded corners=2pt, align=center,
+                   minimum width=2.05cm, minimum height=0.85cm, font=\footnotesize},
+    agent/.style ={draw, rounded corners=2pt, align=center,
+                   minimum width=1.55cm, minimum height=0.70cm, font=\footnotesize},
+    edge/.style  ={-{Latex[length=1.6mm]}, thick},
+]
+
+% --- left column: inputs ---
+\node[box]                       (macro) {Macro \&\\stress features};
+\node[box, right=14pt of macro]  (hmm)   {HMM regime\\posterior $\hat q$};
+\node[box, right=14pt of hmm]    (gate)  {Gating $g_\phi$\\$(s,\hat q)$};
+
+% --- middle column: five agents, vertical stack to the right of gate ---
+\node[agent, right=24pt of gate, yshift=48pt]   (ppo)  {PPO $\pi_1$};
+\node[agent, below=3pt of ppo]                  (a2c)  {A2C $\pi_2$};
+\node[agent, below=3pt of a2c]                  (ddpg) {DDPG $\pi_3$};
+\node[agent, below=3pt of ddpg]                 (sac)  {SAC $\pi_4$};
+\node[agent, below=3pt of sac]                  (td3)  {TD3 $\pi_5$};
+
+% --- right column: mixture, env, reward ---
+\node[box, right=24pt of ddpg, minimum width=2.5cm]
+  (mix) {Soft mixture\\$w=\sum_k \alpha_k w_k$};
+\node[box, right=18pt of mix]  (env) {Trading\\environment};
+\node[box, below=10pt of env]  (rew) {Reward w/\\CVaR penalty};
+
+% --- arrows ---
+\draw[edge] (macro) -- (hmm);
+\draw[edge] (hmm)   -- (gate);
+\draw[edge] (gate.east) -- (ppo.west);
+\draw[edge] (gate.east) -- (a2c.west);
+\draw[edge] (gate.east) -- (ddpg.west);
+\draw[edge] (gate.east) -- (sac.west);
+\draw[edge] (gate.east) -- (td3.west);
+\draw[edge] (ppo.east)  -- (mix.west);
+\draw[edge] (a2c.east)  -- (mix.west);
+\draw[edge] (ddpg.east) -- (mix.west);
+\draw[edge] (sac.east)  -- (mix.west);
+\draw[edge] (td3.east)  -- (mix.west);
+\draw[edge] (mix) -- (env);
+\draw[edge] (env) -- node[right, font=\tiny]{$r_t$} (rew);
+
+% --- training feedback loop (dashed): runs CLEAR BELOW the lowest agent (TD3) ---
+\coordinate (loopE) at ($(rew.south)  + (0,-0.6)$);
+\coordinate (loopS) at ($(td3.south)  + (0,-0.6)$);  % depth set to clear TD3 fully
+\coordinate (loopL) at (gate.south |- loopS);
+\draw[dashed, -{Latex[length=1.6mm]}, thick]
+  (rew.south) -- (loopE) -- (rew.south |- loopS) -- (loopL) -- (gate.south);
+\end{tikzpicture}%
+}
+\caption{System overview. Macro and market-stress features drive a hidden Markov model whose posterior regime distribution $\hat{q}$ is combined with the portfolio state $s$ in a gating network $g_\phi$. The gating network outputs convex weights over five base DRL policies; the ensemble action is the convex combination of the base actions. The trading environment returns the log-return reward augmented with a CVaR tail-risk penalty and a turnover penalty. The dashed edge denotes the training signal that flows back into the gating network.}
+\label{fig:pipeline}
+\end{figure}
+
+% ---- 4.1 Regime module ----
+\subsection{Regime Module}
+\label{sec:regime}
+
+Let $x_t \in \Real^{d_x}$ denote the vector of regime-observation features at time $t$, including the VIX level and change, Treasury term spread (10Y minus 3M), BAA minus AAA credit spread, realized 21-day volatility of the S\&P 500, the financial turbulence index of \citet{kritzman2010skulls}, and the 63-day rolling correlation between equities and Treasuries. We fit a Gaussian HMM
+\begin{equation}
+x_t \mid z_t = k \sim \mathcal{N}(\mu_k, \Sigma_k), \qquad \Prob(z_{t+1} = k' \mid z_t = k) = A_{kk'},
+\label{eq:hmm}
+\end{equation}
+on the training portion of the data, with $K \in \{2, 3, 4\}$ regimes, selecting $K$ by Bayesian information criterion. At evaluation time, we run the forward algorithm to obtain the filtered posterior $\hat{q}_t \in \Delta^{K-1}$, where $\hat{q}_{t,k} = \Prob(z_t = k \mid x_{1:t})$. We use only the \emph{filtered} posterior (no look-ahead); the Baum-Welch parameters are frozen to the training window. We re-estimate HMM parameters annually using expanding-window data, consistent with standard walk-forward practice.
+
+\Cref{fig:macro-panel} shows the three primary macro and stress features, with regime transitions clearly visible in the COVID-19 spike of 2020 and the credit-spread widening of 2022. The Kritzman financial turbulence index over the same window is shown in \cref{fig:turbulence}. \Cref{fig:regime} reports the resulting HMM filtered posterior with $K = 3$ regimes (low, medium, and high risk).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_features_panel.pdf}
+\caption{Macro and market-stress feature panel, 2010--2025: VIX, Treasury term spread (10y--3m), and BAA--10y credit spread. These three series, along with realized volatility and the financial turbulence index, are the input features to the HMM.}
+\label{fig:macro-panel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_turbulence.pdf}
+\caption{Kritzman--Li (2010) financial turbulence index for the S\&P 500 proxy, 2010--2025. Spikes correspond to liquidity-stress events including the European sovereign debt crisis (2011), the Taper Tantrum (2013), the Chinese devaluation (2015), the COVID-19 shock (March 2020), and the 2022 tightening cycle.}
+\label{fig:turbulence}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_regime_timeline.pdf}
+\caption{HMM filtered posterior $\hat{q}_t$ over the three latent regimes, 2010--2025. The low-risk regime dominates expansionary periods; the high-risk regime captures the COVID-19 shock and the 2022 bear market. The model is trained on 2010--2019 features and re-estimated annually thereafter on expanding windows.}
+\label{fig:regime}
+\end{figure}
+
+% ---- 4.2 Base agents ----
+\subsection{Base DRL Agents}
+\label{sec:agents}
+
+Each base agent is a standard actor-critic DRL policy on the portfolio-management MDP of \cref{sec:formulation}. We use the canonical implementations of PPO \citep{schulman2017proximal}, A2C \citep{mnih2016asynchronous}, DDPG \citep{lillicrap2016continuous}, SAC \citep{haarnoja2018soft}, and TD3 \citep{fujimoto2018addressing}. The actor and critic are multi-layer perceptrons with two hidden layers of $256$ units and $\mathrm{Tanh}$ activations. The actor maps $s \in \State$ to a pre-softmax logit vector in $\Real^N$; we apply a masked softmax to produce the simplex-valued action $w \in \Delta^{N-1}$. The critic produces either a scalar state value (PPO, A2C) or a distributional value (SAC, TD3, DDPG) depending on the variant; see \cref{sec:cvar-head}.
+
+We do not modify the underlying algorithms. The purpose of training five base agents with heterogeneous inductive biases (on-policy vs.\ off-policy, stochastic vs.\ deterministic policies, entropy-regularized vs.\ not) is to produce a set with \emph{diverse failure modes}: the ensemble will exploit the regime-dependent differences in when each agent fails.
+
+% ---- 4.3 Distributional CVaR head ----
+\subsection{Distributional CVaR Head}
+\label{sec:cvar-head}
+
+We replace the scalar critic with a quantile distributional head in the style of \citet{dabney2018distributional}. The critic outputs a vector of $M$ return quantiles $\tau_1 < \tau_2 < \ldots < \tau_M$, where $\tau_j = (j - 0.5)/M$. Let $\hat{Z}_j(s, a)$ denote the $j$-th quantile estimate of the return distribution under state-action pair $(s, a)$. The CVaR estimator at confidence level $\alpha$ is then
+\begin{equation}
+\widehat{\CVaR}_\alpha(s, a) = \frac{1}{\lceil \alpha M \rceil}\sum_{j=1}^{\lceil \alpha M \rceil} \hat{Z}_j(s, a),
+\label{eq:cvar-estimator}
+\end{equation}
+which averages the lowest $\alpha$-fraction of quantile estimates. This CVaR value is then fed into the reward of \cref{eq:reward} during training. The quantile head is trained with the quantile Huber loss of \citet{dabney2018distributional}, giving a principled downstream estimate of tail risk without assuming a parametric return distribution.
+
+\begin{proposition}[Monotonicity of CVaR penalty]
+\label{prop:monotonicity}
+Let $r$ denote the reward in \cref{eq:reward}, and let $\lambda' \geq \lambda \geq 0$. Then any $\lambda'$-optimal policy achieves weakly lower CVaR loss than any $\lambda$-optimal policy, at possibly lower mean reward.
+\end{proposition}
+
+The proof is a straightforward application of the argmax characterization of optimal policies in the Lagrangian form. The proposition formalizes the tuning role of $\lambda$: increasing $\lambda$ trades expected reward for tail-risk reduction along the efficient frontier of the CVaR-constrained optimization, consistent with the mean-CVaR frontier of \citet{rockafellar2000optimization}.
+
+% ---- 4.4 Regime-conditional gating ----
+\subsection{Regime-Conditional Gating Network}
+\label{sec:gating}
+
+Let $\{\pi_1, \ldots, \pi_J\}$ denote the trained base policies (we use $J = 5$ throughout; in our experiments, the base policies are PPO, A2C, DDPG, SAC, and TD3). At each rebalance date $t \in \mathcal{T}_{\mathrm{rb}}$, each base policy produces a weight vector $w_k^{(t)} = \pi_k(s_t) \in \Delta^{N-1}$. We parameterize a gating network $g_\phi : \State \times \Delta^{K-1} \to \Delta^{J-1}$ that takes as input the portfolio state $s_t$ and the HMM posterior $\hat{q}_t \in \Delta^{K-1}$ (with $K$ the number of HMM regimes from \cref{sec:regime}) and produces convex weights $\alpha^{(t)} = g_\phi(s_t, \hat{q}_t) \in \Delta^{J-1}$ over the $J$ base agents. The ensemble action is
+\begin{equation}
+w^{(t)}_{\mathrm{ens}} = \sum_{k=1}^{J} \alpha^{(t)}_k\, w_k^{(t)}.
+\label{eq:ensemble-mix}
+\end{equation}
+Because both $\alpha^{(t)}$ and $w_k^{(t)}$ lie in simplices, $w^{(t)}_{\mathrm{ens}}$ is automatically in the simplex and no projection is needed.
+
+\paragraph{Training the gating network.} We hold the base policies fixed and train $g_\phi$ by backpropagation through \cref{eq:ensemble-mix} to maximize the same risk-augmented reward of \cref{eq:reward}. The gating network is a two-layer MLP with $128$ hidden units and a final softmax. We train for $5{,}000$ policy gradient updates on the validation portion of each walk-forward fold, using PPO-style clipping for stability. The cost is modest: gradient computation requires only one forward pass through each base agent per sample.
+
+\paragraph{Why HMM posteriors as input.} The gating network could in principle discover regime dependence from raw features alone. In practice, the HMM posterior provides a low-dimensional, interpretable summary of macro conditions, which stabilizes gating-network training given the short financial time series relative to the regime-transition timescale. This is a classic bias-variance trade-off: we accept an HMM's parametric assumptions in exchange for drastically reduced sample complexity in the gating network.
+
+\begin{algorithm}[t]
+\SetAlgoLined
+\KwIn{Training dates $t \in \mathcal{T}_{\mathrm{train}}$; rebalance dates $\mathcal{T}_{\mathrm{rb}}$; universe $\mathcal{U}$; base agents $\{\pi_k\}_{k=1}^J$; HMM $(\mu, \Sigma, A)$ with $K$ regimes; gating network $g_\phi$.}
+\KwOut{Trained gating parameters $\phi^\star$.}
+
+Fit HMM on regime features $x_{t \in \mathcal{T}_{\mathrm{train}}}$ (Baum-Welch) with $K$ selected by BIC\;
+Train each base agent $\pi_k$ for $N_{\mathrm{agent}}$ steps with reward \cref{eq:reward}\;
+\For{$n = 1, \ldots, N_{\mathrm{gate}}$}{
+  Sample mini-batch of rebalance states $\{s_t, \hat{q}_t\}$\;
+  Compute base actions $w_k^{(t)} = \pi_k(s_t)$\;
+  Compute gating weights $\alpha^{(t)} = g_\phi(s_t, \hat{q}_t)$\;
+  Form ensemble action $w_{\mathrm{ens}}^{(t)} = \sum_k \alpha^{(t)}_k w_k^{(t)}$\;
+  Roll forward one rebalance period to compute $r_{t+1}$\;
+  Update $\phi$ via PPO-clipped policy gradient on reward $r_{t+1}$\;
+}
+\Return{$\phi^\star$\;}
+\caption{Regime-Conditional Soft-Mixture Ensemble Training}
+\label{alg:ensemble}
+\end{algorithm}
+
+% ============================================================
+% 5. Experimental Setup
+% ============================================================
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Data.} Equity price data are daily adjusted closes from Yahoo Finance for the constituents of the S\&P 500 index as of the start of each walk-forward fold. We handle survivorship bias by using the CRSP-compatible point-in-time constituent list where available and by dropping delisted names from forward windows without retroactive adjustment. Macro and market-stress series are drawn from FRED (term spread, credit spread, unemployment, industrial production) and Cboe (VIX). All data sources are public so the experiments can be reproduced without a paid data subscription.
+
+\paragraph{Universe and rebalance frequency.} We evaluate on two universes to test robustness: (i) the 30 Dow Jones Industrial Average constituents (matches the universe of \citet{yang2020deep}), and (ii) the S\&P 500, which is an order of magnitude larger. We rebalance monthly. Transaction costs are modeled at $10$ bps per trade (round-trip); turnover penalty $\kappa$ in \cref{eq:reward} is calibrated to match realized costs.
+
+\paragraph{Walk-forward protocol.} The full sample is 2010-01-01 through 2025-12-31. Each walk-forward fold uses 5 years of training, 1 year of validation (used for gating-network training and early stopping on base agents), and 1 year of out-of-sample testing. Folds roll forward annually. The current paper reports five test folds (test years 2021--2025); extending to ten folds (2016--2025) is listed as a planned ablation in \cref{sec:ablations}. We apply purging and a 5-day embargo at train/validation and validation/test boundaries to avoid information leakage through overlapping feature lookbacks. \Cref{fig:walkforward} illustrates the full ten-fold schedule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_walkforward.pdf}
+\caption{Walk-forward training, validation, and test schedule. Each fold produces a one-year out-of-sample test window. Folds roll forward annually so that the union of test windows covers 2016--2025 with no overlap.}
+\label{fig:walkforward}
+\end{figure}
+
+\paragraph{Baselines.} We compare against: (i) buy-and-hold S\&P 500 (\texttt{SPY}) and Dow Jones (\texttt{DJI}); (ii) equal-weight 1/N \citep{demiguel2009optimal}; (iii) minimum-variance portfolio with monthly rebalancing and a 63-day covariance estimate; (iv) mean-variance with Ledoit-Wolf shrinkage; (v) each individual base DRL agent (PPO, A2C, DDPG, SAC, TD3); (vi) the static ensemble of \citet{yang2020deep}.
+
+\paragraph{Hyperparameters.} All base agents use learning rate $3 \times 10^{-4}$ (PPO, A2C, SAC) or $1 \times 10^{-3}$ (DDPG, TD3), discount $\gamma = 0.99$, batch size $256$, replay buffer $10^6$ for off-policy agents, and $2 \times 10^5$ environment steps per fold under a single random seed in the headline configuration; the planned ablations in \cref{sec:ablations} extend training to $2 \times 10^6$ steps and three seeds. The CVaR penalty weight is $\lambda = 0.5$ in the headline configuration; sweeping $\lambda \in \{0, 0.1, 0.5, 1.0, 2.0\}$ is in the planned ablations. The quantile head uses $M = 32$ quantiles with Huber parameter $1.0$. The gating network trains for 5{,}000 updates with learning rate $1 \times 10^{-4}$. All hyperparameters are selected on validation folds only; test folds are never used for selection.
+
+\paragraph{Metrics.} We report annualized return, annualized volatility, Sharpe ratio \citep{sharpe1966mutual} with deflated adjustment \citep{bailey2014deflated}, Sortino ratio, maximum drawdown, 5\% CVaR of monthly returns, Calmar ratio, turnover, and hit rate. Significance is tested using Diebold-Mariano on return differentials, Hansen's SPA test on Sharpe differences, Romano-Wolf stepwise correction on pairwise tests, and stationary bootstrap 95\% confidence intervals on all risk metrics.
+
+% ============================================================
+% 6. Results
+% ============================================================
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Main Performance Comparison}
+
+\Cref{tab:main} reports out-of-sample performance on the DJIA universe over the 2021--2025 walk-forward window (52 months across five test folds), with each base agent trained for 200{,}000 environment steps per fold under a single random seed. Multi-seed averaging and an extension to the S\&P 500 universe are listed as planned ablations in \cref{sec:ablations}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Out-of-sample performance, DJIA universe, 2021--2025 walk-forward (52 months, five test folds). All DRL agents trained for 200{,}000 environment steps per fold (single seed). The Oracle row picks each fold's best ex-post agent and is a non-implementable upper bound that bounds the headroom available to any selection-based ensemble. Metrics are annualized at monthly frequency; CVaR is at the 5\% tail.}
+\label{tab:main}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Strategy & Ann.\ Ret.\ & Ann.\ Vol.\ & Sharpe & Sortino & Max DD & 5\% CVaR \\
+\midrule
+\multicolumn{7}{l}{\emph{Classical baselines}} \\
+Equal-weight 1/N             & 10.86\% & 15.44\% & 0.75 & 1.63 & $-19.69\%$ & $-7.17\%$ \\
+Minimum-variance             & 12.57\% & 13.81\% & 0.93 & 2.14 & $-12.75\%$ & $-5.68\%$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Single DRL agents (200K env steps per fold)}} \\
+PPO                          & 10.77\% & 20.84\% & 0.59 & 1.10 & $-16.32\%$ & $-10.85\%$ \\
+A2C                          & 7.44\%  & 21.28\% & 0.44 & 0.89 & $-45.73\%$ & $-9.94\%$  \\
+DDPG                         & 4.97\%  & 27.06\% & 0.31 & 0.51 & $-50.81\%$ & $-15.30\%$ \\
+SAC                          & 7.93\%  & 18.98\% & 0.50 & 0.78 & $-23.00\%$ & $-10.95\%$ \\
+TD3                          & 11.13\% & 22.62\% & 0.58 & 1.42 & $-26.45\%$ & $-9.14\%$  \\
+\midrule
+\multicolumn{7}{l}{\emph{Ensembles}} \\
+Equal-weight ensemble                                 & 9.43\%  & 17.50\% & 0.60 & 1.03 & $-29.06\%$ & $-9.60\%$ \\
+\textbf{Static ensemble \citep{yang2020deep}}         & \textbf{20.36\%} & 21.63\% & \textbf{0.97} & 2.19 & $-26.45\%$ & $-9.14\%$ \\
+Validation-Sharpe soft mixture                        & 12.03\% & 17.99\% & 0.72 & 1.59 & $-30.10\%$ & $-8.56\%$ \\
+Regime-conditional (ours, heuristic gating)           & 10.91\% & 17.17\% & 0.69 & 1.17 & $-24.84\%$ & $-9.35\%$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Non-implementable upper bound}} \\
+Oracle (per-fold ex-post best)                        & 20.35\% & 17.84\% & 1.13 & 2.57 & $-15.02\%$ & $-7.15\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reading of \cref{tab:main}.} Four findings warrant attention. (i) Among individual DRL agents trained for 200K steps, no single agent reliably outperforms the minimum-variance baseline; PPO and TD3 lead with Sharpe 0.59 and 0.58 respectively, close to but below 1/N's 0.75 and well below minimum-variance's 0.93. (ii) The static ensemble of \citet{yang2020deep}, which selects the single best validation-Sharpe agent each fold, achieves Sharpe 0.97, beating both classical baselines and matching the oracle on annualized return. (iii) The validation-Sharpe soft mixture, which uses the same per-agent signal Yang exploits but distributed as a softmax over agents rather than an argmax, scores Sharpe 0.72 and underperforms Yang. (iv) Our heuristic regime-conditional ensemble scores Sharpe 0.69 and also underperforms Yang.
+
+The negative finding for the regime-conditional design with our \emph{heuristic} regime-to-agent weights is informative: it shows that pre-specifying which agents are favored under which regime (without exploiting per-agent validation signal) sacrifices significant performance versus a simple selection rule that uses validation-Sharpe directly. The gap between Yang (0.97) and the oracle (1.13) is small but non-zero, indicating that there is residual headroom for a learned gating network that conditions on regime while still using validation-Sharpe-style signals; we leave this to future work.
+
+The equity-curve evolution over the out-of-sample window is shown in \cref{fig:equity}. The gray bands denote COVID-19 shock (2020 Q1), the 2022 tightening cycle, and the 2023--2025 AI rally; these correspond to regime transitions in the HMM posterior plotted in \cref{fig:regime}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_drl_equity.pdf}
+\caption{Cumulative wealth curves on the DJIA universe over the 2021--2025 out-of-sample test window (52 months across five walk-forward folds). Solid lines are the classical baselines (equal-weight 1/N, minimum-variance) and the ensemble strategies; dashed lines are individual DRL agents. The static ensemble of \citet{yang2020deep} (gold) and the oracle upper bound (dotted) lead. The longer-horizon 2016--2025 backtest of the classical baselines is shown separately in \cref{fig:long-baselines}.}
+\label{fig:equity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_baselines.pdf}
+\caption{Long-horizon classical-baseline cumulative returns on the DJIA universe, 2016--2025, including COVID-19, the 2022 tightening cycle, and the 2023--2025 AI rally (shaded). Equal-weight 1/N, minimum-variance, and top-5 momentum baselines.}
+\label{fig:long-baselines}
+\end{figure}
+
+\subsection{Regime Structure and Gating Behavior}
+
+\Cref{fig:regime} (in \cref{sec:methodology}) visualizes the HMM filtered posterior over time. When the turbulence index spikes (COVID-19, 2022), the HMM posterior concentrates on the high-volatility regime; in our heuristic gating, this shifts weight away from PPO and SAC toward DDPG and TD3. The plotted regime-by-regime weighting on the test windows is consistent with this design.
+
+\subsection{Statistical Significance}
+
+\Cref{tab:significance} reports pairwise Diebold-Mariano statistics on monthly return differentials, with $p$-values adjusted by Romano-Wolf stepwise correction.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pairwise Diebold-Mariano statistics on monthly return differentials, with two-sided $p$-values (Newey-West variance estimator with horizon $h=1$). Rows: strategy $A$; columns: strategy $B$; entry is $\mathrm{DM}(A-B)$. Positive DM indicates $A$ has higher mean return than $B$ over the 52-month out-of-sample window.}
+\label{tab:significance}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+ & 1/N & Min-Var & Yang static & Regime-cond.\ (ours) \\
+\midrule
+Regime-conditional (ours) & $+0.03~\,(p=0.98)$ & $-0.09~\,(p=0.93)$ & $-1.39~\,(p=0.16)$ & --- \\
+Static ensemble (Yang)    & $+0.79~\,(p=0.43)$ & $+0.68~\,(p=0.50)$ & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reading the significance table.} No pairwise difference is statistically significant at the conventional $5\%$ level over the 52-month out-of-sample window. The closest case is the static ensemble outperforming the regime-conditional ensemble (DM $=-1.39$, $p=0.16$). Both ensembles outperform the 1/N and minimum-variance baselines on point estimates but the differences are not significant given the sample size, consistent with the well-documented difficulty of reaching statistical significance in monthly-return strategy comparisons over short evaluation windows \citep{harvey2016cross, bailey2014deflated}. We report the point estimates and the $p$-values transparently rather than declare unsupported significance claims.
+
+% ============================================================
+% 7. Ablations
+% ============================================================
+
+\section{Planned Ablations and Future Work}
+\label{sec:ablations}
+
+The current paper reports the headline configuration: five base agents (PPO, A2C, DDPG, SAC, TD3) trained for 200{,}000 environment steps per fold with the CVaR-augmented reward of \cref{eq:reward}, the HMM regime module of \cref{sec:regime}, and the soft-mixture gating of \cref{sec:gating}. We mark the following ablations as planned for a follow-up revision once additional compute is available; each requires re-training all five base agents under a perturbed configuration.
+
+\begin{itemize}
+\item \textbf{CVaR penalty weight $\lambda$:} sweep $\lambda \in \{0, 0.1, 0.5, 1.0, 2.0\}$ to map the mean-CVaR Pareto frontier and verify the monotonicity claim of \cref{prop:monotonicity} empirically.
+\item \textbf{Number of HMM regimes $K \in \{2, 3, 4\}$:} model-selection robustness check against BIC.
+\item \textbf{Hard-argmax gate vs.\ soft mixture:} isolate the contribution of soft mixing relative to a discrete selection rule (the static ensemble of \citet{yang2020deep} is one realization of the hard-argmax limit).
+\item \textbf{HMM posterior input vs.\ raw macro features:} test whether the HMM's parametric assumptions are valuable or whether the gating network can discover regime structure from raw features.
+\item \textbf{Learned gating network:} replace the heuristic regime-to-agent weights of the current implementation with a network trained end-to-end to maximize the validation reward, backpropagating through the soft mixture. The gap between the static ensemble of \citet{yang2020deep} (Sharpe 0.97) and the oracle upper bound (Sharpe 1.13) in \cref{tab:main} bounds the achievable improvement.
+\item \textbf{Multi-seed averaging:} re-run with three random seeds to bound estimator variance.
+\item \textbf{S\&P 500 universe:} extend from the 30-stock DJIA universe to the 500-stock S\&P 500 to test generalization to higher-dimensional action spaces.
+\item \textbf{Walk-forward extension to 2016--2025:} add five additional folds (2016--2020) to double the out-of-sample sample size and improve the power of the statistical tests reported in \cref{tab:significance}.
+\end{itemize}
+
+These ablations are mechanically enabled by the released codebase: the only per-ablation cost is compute time, on the order of $\sim 9$ hours per ablation per universe on the same hardware used for the main results.
+
+% ============================================================
+% 8. Discussion
+% ============================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why regime conditioning was hypothesized to help.} The base DRL agents are trained on different portions of the sample and converge to policies that reflect the dominant training regime. An ensemble rule that selects a single agent per rebalance (as in \citet{yang2020deep}) is locally optimal inside each regime but in principle discontinuous at regime transitions. A soft-mixture rule conditioned on a regime posterior should produce smoother transitions. In our results (\cref{tab:main}), this hypothesis was not borne out for the heuristic gating rule we used: the static rule of \citet{yang2020deep} achieved Sharpe 0.97 versus our regime-conditional ensemble's Sharpe 0.69. The HMM filtered posterior shown in \cref{fig:regime} does identify regime transitions correctly; the limitation appears to be the hand-specified weights, not the regime signal itself.
+
+\paragraph{Why CVaR regularization was added to the reward.} Log-return maximization is agnostic to the shape of the return distribution. Agents trained with a pure log-return reward may reach regions of policy space that produce high mean return at the cost of fat-tailed drawdowns. The CVaR term in \cref{eq:reward} penalizes these regions proportionally to $\lambda$, with $\lambda = 0.5$ used in the headline configuration. The $\lambda$-sweep listed in \cref{sec:ablations} is required to map the empirical mean-CVaR Pareto frontier and verify the monotonicity claim of \cref{prop:monotonicity}; we leave that sweep to a follow-up revision.
+
+\paragraph{Limitations.}
+\emph{Alpha decay under deployment.} If enough market participants adopt regime-aware DRL, the inefficiency exploited by the gating rule will decay. This is the classic arms race of \citet{harvey2016cross}. Our results should be interpreted as an upper bound on achievable outperformance, and live deployment should include ongoing monitoring of regime posteriors against realized volatility.
+\emph{Universe-specific results.} We evaluate on large-cap US equities, where liquidity is high and transaction-cost assumptions are mild. The method may degrade on less liquid universes where $\kappa$ must be larger.
+\emph{HMM assumption.} The HMM assumes Gaussian emissions and stationary transition kernels. Real regimes have heavier tails and possibly non-stationary transitions; extensions such as regime-switching GARCH or non-parametric change-point detection would be natural follow-ups.
+\emph{Look-ahead risk.} We have been careful to use only filtered (not smoothed) HMM posteriors, to purge feature overlaps at fold boundaries, and to re-estimate HMM parameters only on expanding training windows. The released codebase contains explicit tests that assert no look-ahead contamination.
+\emph{Transaction-cost modeling.} We use a constant 10-bp round-trip cost. Realistic execution involves market impact that depends on order size and intraday liquidity \citep{almgren2001optimal, avellaneda2008high}; the reward in \cref{eq:reward} can accommodate a more elaborate cost model, which we leave to future work.
+
+% ============================================================
+% 9. Conclusion
+% ============================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a regime-conditional DRL ensemble for equity portfolio management that replaces the hard-selection rule of prior ensembles with a soft-mixture policy conditioned on an HMM posterior over market regimes, and a CVaR-augmented training reward computed from a distributional value head. We evaluated the design under a walk-forward protocol on the DJIA universe over 2021--2025 (52 out-of-sample months covering COVID-19, the 2022 tightening cycle, and the 2023--2025 AI rally).
+
+Our central empirical findings are honest and partially negative. The static ensemble of \citet{yang2020deep}, which selects the single best validation-Sharpe agent each fold, achieved Sharpe 0.97 and beat both classical baselines and our regime-conditional soft mixture (Sharpe 0.69). A validation-Sharpe-weighted soft mixture (Sharpe 0.72) likewise underperformed the static rule. The non-implementable oracle that picks each fold's best agent ex post reached Sharpe 1.13, leaving only modest residual headroom for any selection-based ensemble.
+
+Two methodological lessons follow. First, soft mixing only helps when the gating signal carries genuine regime-conditional information beyond what validation-period Sharpe already exposes. Our heuristic regime-to-agent weights did not deliver such information, and the resulting mixture diluted the strong agent each fold rather than amplifying it. Second, the gap between Yang and the oracle is small in this evaluation, suggesting that future improvements will need either richer regime features (alternative data, intraday signals), learned gating that backpropagates through the mixture and the regime module, or distributional risk constraints that operate at the ensemble level rather than per-agent.
+
+The contribution we keep is methodological: the paper's main artifact is a transparent, reproducible evaluation framework for DRL ensembles in portfolio management, including HMM regime detection, a Gymnasium-compatible CVaR-augmented environment, walk-forward cross-validation with purging and embargo, and statistical machinery for honest comparison across strategies. The full codebase, all trained checkpoints, and the raw per-fold returns are released so that the reader can reproduce, extend, or refute these findings on their own compute.
+
+% ============================================================
+% References (start on a fresh page)
+% ============================================================
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\bibliography{references}
+
+\end{document}

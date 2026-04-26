@@ -1,0 +1,192 @@
+{
+  "config": {
+    "timesteps": 200000,
+    "test_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "seed": 42,
+    "n_workers": 4,
+    "cvar_lambda": 0.5
+  },
+  "jobs": [
+    {
+      "agent": "ppo",
+      "test_year": 2021,
+      "val_sharpe": 1.068260755190038,
+      "train_seconds": 77.57151365280151,
+      "skipped": false
+    },
+    {
+      "agent": "a2c",
+      "test_year": 2021,
+      "val_sharpe": 0.6792211072012175,
+      "train_seconds": 89.10518503189087,
+      "skipped": false
+    },
+    {
+      "agent": "ppo",
+      "test_year": 2022,
+      "val_sharpe": -0.5398936763226194,
+      "train_seconds": 99.2412850856781,
+      "skipped": false
+    },
+    {
+      "agent": "a2c",
+      "test_year": 2022,
+      "val_sharpe": 1.4944810507253312,
+      "train_seconds": 106.52752208709717,
+      "skipped": false
+    },
+    {
+      "agent": "ddpg",
+      "test_year": 2021,
+      "val_sharpe": 0.7035762317186667,
+      "train_seconds": 1932.2654399871826,
+      "skipped": false
+    },
+    {
+      "agent": "td3",
+      "test_year": 2021,
+      "val_sharpe": 1.336576615745388,
+      "train_seconds": 2051.341097831726,
+      "skipped": false
+    },
+    {
+      "agent": "ddpg",
+      "test_year": 2022,
+      "val_sharpe": 0.6105308461909209,
+      "train_seconds": 1986.3411529064178,
+      "skipped": false
+    },
+    {
+      "agent": "ppo",
+      "test_year": 2023,
+      "val_sharpe": -0.2439140605640885,
+      "train_seconds": 107.05590581893921,
+      "skipped": false
+    },
+    {
+      "agent": "a2c",
+      "test_year": 2023,
+      "val_sharpe": -0.45480111311018273,
+      "train_seconds": 107.51740789413452,
+      "skipped": false
+    },
+    {
+      "agent": "sac",
+      "test_year": 2021,
+      "val_sharpe": 0.26102683629757495,
+      "train_seconds": 2666.972808122635,
+      "skipped": false
+    },
+    {
+      "agent": "td3",
+      "test_year": 2022,
+      "val_sharpe": 1.582446370050949,
+      "train_seconds": 2128.9335749149323,
+      "skipped": false
+    },
+    {
+      "agent": "ddpg",
+      "test_year": 2023,
+      "val_sharpe": -0.17654668049413014,
+      "train_seconds": 2080.751722097397,
+      "skipped": false
+    },
+    {
+      "agent": "ppo",
+      "test_year": 2024,
+      "val_sharpe": 0.5704776649570625,
+      "train_seconds": 112.43073606491089,
+      "skipped": false
+    },
+    {
+      "agent": "sac",
+      "test_year": 2022,
+      "val_sharpe": 0.16538309141952506,
+      "train_seconds": 2856.673674106598,
+      "skipped": false
+    },
+    {
+      "agent": "a2c",
+      "test_year": 2024,
+      "val_sharpe": 0.919036908730852,
+      "train_seconds": 117.51499700546265,
+      "skipped": false
+    },
+    {
+      "agent": "sac",
+      "test_year": 2023,
+      "val_sharpe": -0.38870335720211474,
+      "train_seconds": 2862.441060066223,
+      "skipped": false
+    },
+    {
+      "agent": "td3",
+      "test_year": 2023,
+      "val_sharpe": -0.17803128142338118,
+      "train_seconds": 2219.154534101486,
+      "skipped": false
+    },
+    {
+      "agent": "ppo",
+      "test_year": 2025,
+      "val_sharpe": -1.2348202561353805,
+      "train_seconds": 160.1999752521515,
+      "skipped": false
+    },
+    {
+      "agent": "a2c",
+      "test_year": 2025,
+      "val_sharpe": 2.224038379466608,
+      "train_seconds": 173.85588097572327,
+      "skipped": false
+    },
+    {
+      "agent": "ddpg",
+      "test_year": 2024,
+      "val_sharpe": 0.6999906348163594,
+      "train_seconds": 2133.8533980846405,
+      "skipped": false
+    },
+    {
+      "agent": "sac",
+      "test_year": 2024,
+      "val_sharpe": 0.8914354405696244,
+      "train_seconds": 26694.693104743958,
+      "skipped": false
+    },
+    {
+      "agent": "td3",
+      "test_year": 2024,
+      "val_sharpe": 0.12797845748371328,
+      "train_seconds": 26056.177489042282,
+      "skipped": false
+    },
+    {
+      "agent": "ddpg",
+      "test_year": 2025,
+      "val_sharpe": 1.3167468290270865,
+      "train_seconds": 25380.048998832703,
+      "skipped": false
+    },
+    {
+      "agent": "sac",
+      "test_year": 2025,
+      "val_sharpe": -0.7192568639815342,
+      "train_seconds": 25677.592183113098,
+      "skipped": false
+    },
+    {
+      "agent": "td3",
+      "test_year": 2025,
+      "val_sharpe": -0.8845779397469594,
+      "train_seconds": 1143.2622730731964,
+      "skipped": false
+    }
+  ]
+}

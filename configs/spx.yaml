@@ -1,0 +1,39 @@
+universe: spx
+start: "2010-01-01"
+end:   "2025-12-31"
+
+seed: 42
+seeds: [42, 43, 44]
+
+walk_forward:
+  train_years: 5
+  val_years: 1
+  test_years: 1
+  embargo_days: 5
+  first_test_year: 2016
+  last_test_year: 2025
+
+regime:
+  n_regimes: 3
+  covariance_type: full
+
+env:
+  rebalance_freq: M
+  lookback_cvar: 63
+  cvar_alpha: 0.05
+  cvar_lambda: 0.5
+  turnover_kappa: 0.001
+
+agents:
+  total_timesteps: 4_000_000
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  hidden_dim: 256
+
+gating:
+  hidden: 128
+  lr: 1.0e-4
+  clip: 0.2
+  updates: 10000
+
+output_dir: results/spx
