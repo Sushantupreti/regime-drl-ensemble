@@ -1,7 +1,8 @@
 # Regime-Conditional Deep Reinforcement Learning Ensembles with Distributional Risk Objectives for Equity Portfolio Management
 
 **Sushant Upreti** · University of South Florida
-[Paper (PDF)](paper/main.pdf) · [BibTeX](CITATION.cff) · arXiv q-fin (submission pending) · SSRN (submission pending)
+
+[**SSRN: ssrn.com/abstract=6653381**](https://ssrn.com/abstract=6653381) · [Paper (PDF)](paper/main.pdf) · [BibTeX](CITATION.cff)
 
 ## TL;DR
 
